@@ -99,8 +99,8 @@ export const FilterBar = memo(function FilterBar({
     ) as PriceRangeFilter | undefined;
     if (!priceFilter) return [];
     return generatePriceBuckets(
-      priceFilter.min,
-      priceFilter.max,
+      Number(priceFilter.min),
+      Number(priceFilter.max),
       priceFilter.currency,
       { t, locale },
     );
