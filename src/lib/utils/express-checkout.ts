@@ -173,13 +173,13 @@ export function buildShippingRateMap(
         rateMap.set(methodId, {
           id,
           displayName: rate.name,
-          amount: toCents(rate.cost, currency),
+          amount: toCents(rate.cost ?? "0", currency),
         });
         selectionMap.set(id, []);
       } else {
         // Accumulate shipping cost from additional fulfillments
         const existing = rateMap.get(methodId)!;
-        existing.amount += toCents(rate.cost, currency);
+        existing.amount += toCents(rate.cost ?? "0", currency);
       }
       const stripeId = rateMap.get(methodId)!.id;
       selectionMap.get(stripeId)!.push({

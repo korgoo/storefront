@@ -1,6 +1,7 @@
 "use server";
 
 import type { Order } from "@spree/sdk";
+import { isOrderGroup } from "@spree/sdk";
 import { updateTag } from "next/cache";
 import {
   cacheTagSuffix,
@@ -125,10 +126,11 @@ export async function completeCheckoutOrder(
   const surface = knownSurface ?? (await resolveSurfaceForCart(cartId));
   try {
     const options = await getCartOptions(surface);
-    const order: Order = await getClientForSurface(surface).carts.complete(
+    const result = await getClientForSurface(surface).carts.complete(
       cartId,
       options,
     );
+    const order: Order = isOrderGroup(result) ? result.orders[0]! : result;
     updateTag(checkoutTag(surface));
     updateTag(cartTag(surface));
     return { success: true as const, order };

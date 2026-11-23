@@ -43,6 +43,7 @@ vi.mock("@/lib/spree", () => ({
 }));
 
 vi.mock("@spree/sdk", () => ({
+  isOrderGroup: (result: { orders?: unknown }) => Array.isArray(result.orders),
   SpreeError: class SpreeError extends Error {
     code: string;
     status: number;
