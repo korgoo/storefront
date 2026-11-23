@@ -33,6 +33,7 @@ const EMPTY_PAGINATED_RESPONSE: PaginatedResponse<Product> = {
 };
 
 const EMPTY_PRODUCT_FILTERS: ProductFiltersResponse = {
+  id: "",
   filters: [],
   sort_options: [],
   default_sort: "",
