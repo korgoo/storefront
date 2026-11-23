@@ -1,6 +1,7 @@
 "use server";
 
 import type { OrderListParams } from "@spree/sdk";
+import { isOrderGroup } from "@spree/sdk";
 import {
   DEFAULT_SURFACE,
   getCartOptions,
@@ -48,6 +49,11 @@ export async function getOrder(
 ) {
   return withFallback(async () => {
     const options = await getCartOptions(surface);
-    return getClientForSurface(surface).orders.get(id, params, options);
+    const result = await getClientForSurface(surface).orders.get(
+      id,
+      params,
+      options,
+    );
+    return isOrderGroup(result) ? (result.orders[0] ?? null) : result;
   }, null);
 }

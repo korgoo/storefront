@@ -1,6 +1,6 @@
 "use server";
 
-import type { AddressParams, Cart } from "@spree/sdk";
+import type { AddressParams, Cart, UpdateCartParams } from "@spree/sdk";
 import { SpreeError } from "@spree/sdk";
 import { updateTag } from "next/cache";
 import {
@@ -147,7 +147,11 @@ export async function updateCartMarket(
     const id = await requireCartId(surface);
     const cart = await getClientForSurface(surface).carts.update(
       id,
-      params,
+      {
+        ...params,
+        currency: params.currency as UpdateCartParams["currency"],
+        locale: params.locale as UpdateCartParams["locale"],
+      },
       options,
     );
     updateTag(checkoutTag(surface));
